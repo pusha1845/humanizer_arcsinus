@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "author": "Алексей Кулаков",
+    "title": "Игры, бизнес, интерфейсы",
+    "genre": "Современное профессиональное эссе",
+    "url": "https://jetstyle.ru/articles/ui-games/",
+    "status": "previous_run_candidate_recheck"
+  },
+  {
+    "id": "R02",
+    "author": "Екатерина Пославская",
+    "title": "Как починить RAG",
+    "genre": "Современная техническая публицистика",
+    "url": "https://habr.com/ru/companies/kts/articles/1099956/",
+    "status": "previous_run_candidate_recheck"
+  },
+  {
+    "id": "R03",
+    "author": "Лев Толстой",
+    "title": "Севастополь в декабре месяце",
+    "genre": "Документально-литературный очерк",
+    "url": "https://ru.wikisource.org/wiki/Севастополь_в_декабре_месяце_(Толстой)",
+    "status": "previous_run_candidate_recheck"
+  },
+  {
+    "id": "R04",
+    "author": "Владимир Вернадский",
+    "title": "Несколько слов о ноосфере",
+    "genre": "Научная публицистика",
+    "url": "https://www.lib.ru/FILOSOF/WERNADSKIJ/noos.txt",
+    "status": "previous_run_candidate_recheck"
+  },
+  {
+    "id": "R05",
+    "author": "Иван Гончаров",
+    "title": "Мильон терзаний",
+    "genre": "Профессиональная критика; театральный этюд",
+    "url": "https://ru.wikisource.org/wiki/Мильон_терзаний_(Гончаров)",
+    "status": "previous_run_candidate_recheck"
+  },
+  {
+    "id": "R06",
+    "author": "Николай Карамзин",
+    "title": "Что нужно автору?",
+    "genre": "Литературное эссе",
+    "url": "https://ru.wikisource.org/wiki/Что_нужно_автору%3F_(Карамзин)",
+    "status": "previous_run_candidate_recheck"
+  },
+  {
+    "id": "R07",
+    "author": "Максим Горький",
+    "title": "Как я учился",
+    "genre": "Автобиографический очерк",
+    "url": "https://ru.wikisource.org/wiki/Как_я_учился_(Горький)",
+    "status": "previous_run_candidate_recheck"
+  },
+  {
+    "id": "R08",
+    "author": "Юрий Тынянов",
+    "title": "О «Путешествии в Арзрум»",
+    "genre": "Историко-литературное исследование",
+    "url": "https://ru.wikisource.org/wiki/О_«Путешествии_в_Арзрум»_(Тынянов)",
+    "status": "previous_run_candidate_recheck"
+  }
+]
