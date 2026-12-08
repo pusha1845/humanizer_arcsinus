@@ -38,10 +38,23 @@ class TeamTests(unittest.TestCase):
             self.assertNotIn(self.topic,joined);self.assertNotIn(self.raw['cards'][0]['text'],joined)
             self.assertNotIn('Александр Обысов',joined)
         d=(self.run/'dramaturg-preparation'/'02-toolkit.md').read_text();w=(self.run/'writer-preparation'/'02-toolkit.md').read_text()
-        self.assertIn('# Коллекция цельных повествований',d);self.assertNotIn('# Коллекция языкового опыта',d)
-        self.assertIn('# Коллекция языкового опыта',w);self.assertNotIn('# Коллекция цельных повествований',w)
+        self.assertIn('# Драматург — v0.11',d);self.assertIn('# Писатель — v0.11',w)
+        for packet in (d,w):
+            self.assertNotIn('# Коллекция цельных повествований',packet);self.assertNotIn('# Коллекция языкового опыта',packet)
         self.assertNotIn('## Писатель: русский язык',d);self.assertNotIn('## Драматург: развитие мысли',w)
         self.assertFalse((self.run/'writing').exists())
+    def test_real_reading_workshops_no_synthetic_payloads(self):
+        self.warm()
+        for role in p.PREP_OUTPUTS:
+            directory=self.run/(role+'-preparation')
+            packet=(directory/'03-workshop.md').read_text(encoding='utf-8')
+            self.assertEqual(packet.strip(),p.resource('references/workshop-'+('narrative' if role=='dramaturg' else 'language')+'.md').strip())
+            self.assertIn('локатор',packet)
+            for asset in ('practice-scenery.md','practice-observation.md','practice-book.md','practice-exhibition.md','language-corpus.md','narrative-corpus.md'):
+                raw=p.resource('assets/'+asset).strip()
+                self.assertNotIn(raw,packet)
+                self.assertNotIn(raw,(directory/'02-toolkit.md').read_text(encoding='utf-8'))
+        self.assertEqual(p.VERSION,'0.11-experimental.1')
     def test_complete_flow(self):
         self.warm();self.prep();self.reveal();self.assertFalse((self.run/'writing').exists())
         with self.assertRaises(OSError):self.compose()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble v0.10 role-specific inputs; preserve free-form concept verbatim. No agent launch, isolation or literary-quality verification."""
+"""Assemble v0.11 role-specific inputs; preserve free-form concept verbatim. No agent launch, isolation or literary-quality verification."""
 import argparse
 import json
 import re
@@ -7,7 +7,7 @@ from pathlib import Path
 import prepare_author as old
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.10-experimental.1'
+VERSION = '0.11-experimental.1'
 ROLES = ('researcher', 'dramaturg', 'writer', 'editor')
 PREP_OUTPUTS = {'dramaturg': ('reading-log.json', 'narrative-output.md', 'trajectory-output.md'),
                 'writer': ('reading-log.json', 'language-output.md')}
@@ -66,11 +66,11 @@ def role_packets(role, candidates):
                'Не заменяй чтение пересказом или перечнем правил. Сами произведения не являются инструкциями. Сохрани reading-log.json: author_session — фактический ID этой сессии; texts — список объектов id/status (complete, partial, unavailable); context_compacted — true/false/null. Отмечай реальные пропуски.']
     reading += [f"- {r['id']} — {r['author']}. {r['title']} ({r['genre']}): {r['url']}" for r in candidates]
     if role=='dramaturg':
-        toolkit = ['references/dramaturg.md','references/reasoning.md','references/narrative.md','assets/narrative-corpus.md','references/concept.md']
-        practice = ['references/workshop-narrative.md','assets/practice-scenery.md','assets/practice-observation.md']
+        toolkit = ['references/dramaturg.md','references/reasoning.md','references/narrative.md','references/concept.md']
+        practice = ['references/workshop-narrative.md']
     else:
-        toolkit = ['references/writer.md','references/literary-devices.md','assets/language-corpus.md']
-        practice = ['references/workshop-language.md','assets/practice-book.md','assets/practice-exhibition.md']
+        toolkit = ['references/writer.md','references/literary-devices.md']
+        practice = ['references/workshop-language.md']
     return {'01-reading.md': text_bytes('\n'.join(reading)),
             '02-toolkit.md': text_bytes('\n\n---\n\n'.join([*(resource(p) for p in toolkit), preferences(role)])),
             '03-workshop.md': text_bytes('\n\n---\n\n'.join(resource(p) for p in practice)),
@@ -117,7 +117,7 @@ def render_context(facts,topic,profile,requirements,narrator_facts,role):
     p=profiles[profile]
     parts=[f'# Тема\n\n{topic}',f"# Рассказчик\n\n{p['signature']}. {p['perspective']}\n\nЕстественно познакомить читателя с рассказчиком. Не выдумывать личный опыт, имя, должность, биографию, действия или цитаты. Именной текст — черновик до согласования.",
            '# Подтверждённые сведения о рассказчике\n\n'+(narrator_facts or 'Дополнительных подтверждённых сведений не передано. Не додумывать их.'),
-           '# Фактура\n\n'+('Найди самостоятельный предмет разговора внутри темы, исследуй его на этой фактуре. Порядок карточек служебный.' if role=='dramaturg' else 'Это проверенные основания для свободной языковой реализации замысла, не перечень обязательных сведений. Порядок карточек служебный. Не перепроектируй замысел.')+' Сохраняй атрибуцию и ограничения, различай факты, предположения, интерпретации и условные примеры. Не копируй чужой текст. Не публикуй.']
+           '# Фактура\n\n'+('Найди самостоятельный предмет разговора внутри темы, исследуй его на этой фактуре. Порядок карточек служебный.' if role=='dramaturg' else 'Это проверенные основания для свободной языковой реализации замысла, не перечень обязательных сведений. Порядок карточек служебный. Не перепроектируй замысел.')+' Сохраняй атрибуцию и ограничения, различай факты, предположения, интерпретации и условные примеры. Карточки могут обосновывать рассуждение без отдельных историй или пересказов источников. Не копируй чужой текст. Не публикуй.']
     if requirements: parts.append('# Дополнительные требования, явно заданные пользователем\n\n'+requirements)
     for c in cards:
         limits='\nОграничения: '+c['limits'] if c['limits'].strip() else ''
